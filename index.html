@@ -24,16 +24,21 @@
 
     <canvas id="gameCanvas" width="600" height="400"></canvas>
 
+    <div class="movement">
+      <button data-dir="-1">← Links</button>
+      <strong id="score"></strong>
+      <button data-dir="1">Rechts →</button>
+    </div>
     <div class="controls">
       <div class="input-group">
-        <label for="formula">y =</label>
-        <input type="text" id="formula" placeholder="z.B. x + 1 oder -0.5*x^2 + 3" autocomplete="off">
+        <label for="formula" id="equation">x =</label>
+        <input type="text" inputmode="numeric" id="formula" placeholder="?" autocomplete="off">
       </div>
       <button id="jumpBtn">Springen! 🚀</button>
       <button id="nextBtn" class="hidden">Nächstes Level ➡️</button>
     </div>
 
-    <p id="status-msg"></p>
+    <p role="status" id="status-msg"></p>
   </div>
 
   <script src="levels.js"></script>

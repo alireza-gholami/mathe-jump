@@ -17,6 +17,7 @@ body {
 
 .game-container {
   background: #2a2a3c;
+  border-top: 4px solid #89b4fa; /* Blaue Linie am oberen Rand */
   padding: 20px;
   border-radius: 16px;
   max-width: 640px;
@@ -151,3 +152,23 @@ button:active {
   font-weight: bold;
   min-height: 24px;
 }
+
+.movement {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+.movement button {
+  background: #89b4fa;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  padding: 10px 14px;
+}
+.player-info { flex-wrap: wrap; }
+.input-group { min-width: min(100%, 290px); }
+.input-group label { white-space: nowrap; font-size: 1rem; }
+.input-group input { min-width: 35px; }
+button:disabled, .input-group:has(input:disabled) { opacity: .58; }
+button:disabled { cursor: default; }
