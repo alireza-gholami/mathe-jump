@@ -58,7 +58,7 @@ function loadLevel(index) {
   held.clear();
   floor = 0;
   flight = null;
-  player = { x: landing(0), y: floorY(0) };
+  player = { x: landing(0), y: floorY(0), facing: 1 };
   nextBtn.classList.add("hidden");
   nextBtn.textContent = "Nächstes Level ➡️";
   jumpBtn.classList.remove("hidden");
@@ -160,6 +160,7 @@ function move(dt) {
   const dir = Array.from(held.values()).pop();
   if (!dir || !LEVELS[currentLevelIndex].tasks[floor]) return;
   const left = floor % 2 ? 390 : 45;
+  player.facing = dir;
   player.x = Math.max(left, Math.min(left + 165, player.x + dir * 190 * dt));
   const atEdge = player.x === takeoff(floor);
   if (atEdge !== ready) {
@@ -172,7 +173,7 @@ function move(dt) {
 
 function animateJump(now) {
   const t = Math.min(1, Math.max(0, (now - flight.start) / 950));
-  player = arc(t);
+  player = { ...arc(t), facing: direction(floor) };
   while (t >= hats[flight.collected]) {
     flight.collected++;
     updateScore();
@@ -229,12 +230,17 @@ function draw() {
       ctx.fillText("🧢", p.x, p.y - 14);
     }
   }
+  ctx.save();
+  ctx.translate(player.x, player.y);
   if (figureImg.naturalWidth) {
-    ctx.drawImage(figureImg, player.x - 20, player.y - 50, 40, 50);
+    ctx.scale(player.facing, 1);
+    ctx.drawImage(figureImg, -20, -50, 40, 50);
   } else {
+    ctx.scale(-player.facing, 1);
     ctx.font = "40px system-ui";
-    ctx.fillText("🏃", player.x, player.y - 5);
+    ctx.fillText("🏃", 0, -5);
   }
+  ctx.restore();
 }
 
 let previous = performance.now();
